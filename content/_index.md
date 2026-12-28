@@ -17,4 +17,4 @@ The air around you is far too mysterious for even us  to quantify.
 
 ---
 
-{{ increment(key="dragonwolfsp")}}
+{{<increment key="dragonwolfsp" />}}
