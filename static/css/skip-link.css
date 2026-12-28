@@ -13,3 +13,8 @@
 .skip-link:focus {
     top: 10px;
 }
+
+#theme-toggle:focus-visible + label {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}

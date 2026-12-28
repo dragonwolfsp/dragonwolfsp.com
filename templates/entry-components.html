@@ -1,6 +1,6 @@
 
 {% component entry.pronounce(name: string, file: string) -%}
-<button class="pronounce-btn" data-audio="{{ file | safe }}" aria-label="Hear pronunciation of {{ name }}">
+<button type="button" class="pronounce-btn" data-audio="{{ file | safe }}" aria-label="Hear pronunciation of {{ name }}">
   {{ name }} 🔊
 </button>
 {%- endcomponent entry.pronounce %}
