@@ -9,7 +9,7 @@ This short podcast episode started as a project for my first-year writing class,
 
 ---
 
-<audio src="./bwt-demmo.mp3" title="Blackwood Tails: Humanity in Mith." />
+{{<audio src="./bwt-demmo.mp3" title="Blackwood Tails: Humanity in Mith." />}}
 
 # Transcript
 

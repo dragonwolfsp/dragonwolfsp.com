@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+{% set current_lang = lang | default(value=config.default_language) %}
 <html lang="{% if page %}{{ page.lang }}{% else %}{{ config.default_language }}{% endif %}">
 {% block head %}
 <head>
 {% block title %}
-{% if page.title %}
+{% if page is defined and page.title %}
   {% set title = page.title %}
-{% elif section.title %}
+{% elif section is defined and section.title %}
   {% set title = section.title %}
-{% elif term.name %}
+{% elif term is defined and term.name %}
   {% set title = term.name %}
 {% elif config.title %}
   {% set title = config.title %}
@@ -17,6 +18,8 @@
 {% endif %}
 {% endblock title %}
 {% include "head.html" %}
+{% block rss %}{% endblock rss %}
+{% block extra_head %}{% endblock extra_head %}
 <a href = "https://dragonscave.space/@dragonwolfsp" style = "display: none;"></a>
 </head>
 {% endblock head %}

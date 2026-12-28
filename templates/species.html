@@ -23,7 +23,7 @@
   {# Breeds live in their own subsection to stay out of the paginated species index, so it is loaded explicitly. #}
   {# Tera's `filter` treats a dotted attribute as a JSON pointer, so extra.breed_of works and entries lacking it drop out. #}
   {% set breed_section = get_section(path="about/system/species/breeds/_index.md") %}
-  {% set breeds = breed_section.pages | filter(attribute="extra.breed_of", value=page.slug) %}
+  {% set breeds = [breed for breed in breed_section.pages if breed.extra.breed_of == page.slug] %}
   {% if breeds | length > 0 %}
   <section class="entry-breeds">
     <h2>{{ breeds_heading }}</h2>

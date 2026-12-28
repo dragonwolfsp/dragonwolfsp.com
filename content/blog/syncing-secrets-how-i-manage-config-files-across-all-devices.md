@@ -140,4 +140,4 @@ With this approach, you can effortlessly synchronize your configuration files ac
 
 ### Watch the video
 
-{{ youtube(id = "AT6kPGx9cLU") }}
+{{<youtube id="AT6kPGx9cLU" />}}

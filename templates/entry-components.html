@@ -40,10 +40,8 @@
     {% set items = [] %}
     {% set taxonomy = get_taxonomy(kind=kind, required=false) %}
     {% if taxonomy %}
-      {% set matches = taxonomy.items | filter(attribute="slug", value=slug) %}
-      {% if matches | length > 0 %}
-        {% set items = matches | first | get(key="pages") %}
-      {% endif %}
+      {% set matches = [term for term in taxonomy.items if term.slug == slug] %}
+      {% if matches %}{% set items = matches[0].pages %}{% endif %}
     {% endif %}
     {{ <entry.list items={items} empty_note={empty_note} /> }}
   </section>

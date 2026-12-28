@@ -8,7 +8,7 @@
 {% if    section.extra.listPages or 'listPages' not in section.extra%}
         <ul class="content-list">
             {# Use paginator if it exists, else regular pages #}
-            {% for page in paginator.pages | default(value=section.pages) %}
+            {% for page in paginator?.pages | default(value=section.pages) %}
                 {% include "partials/content-listing-item.html" %}
             {% endfor %}
         </ul>
