@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "macros.html" as macros %}
 
 {% block content %}
 {% set member_name = page.extra.name | default(value=page.title) %}
@@ -7,13 +6,13 @@
 
   <header class="entry-header">
     <h1>{{ page.title }}</h1>
-    {{ macros::pronounce_button(name=member_name, file="/names/" ~ member_name ~ ".mp3") }}
+    {{ <entry.pronounce name={member_name} file={"/names/" ~ member_name ~ ".mp3"} /> }}
     {% if page.extra.tagline %}
     <p class="entry-tagline">{{ page.extra.tagline }}</p>
     {% endif %}
   </header>
 
-  {{ macros::entry_image(image=page.extra.image | default(value=""), title=page.title) }}
+  {{ <entry.image image={page.extra.image | default(value="")} title={page.title} /> }}
 
   <dl class="entry-facts">
     {% if page.extra.gender %}

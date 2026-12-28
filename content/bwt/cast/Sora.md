@@ -24,4 +24,4 @@ Her speech can be slightly rougher or more direct than many characters, but it s
 
 ## Audio Reference
 
-{{ audio(src="/bwt/cast/audio/sora_ref.mp3", title="Sora Reference") }}
+{{<audio src="/bwt/cast/audio/sora_ref.mp3" title="Sora Reference" />}}

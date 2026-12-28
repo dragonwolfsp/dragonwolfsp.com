@@ -33,4 +33,4 @@ Despite her compassion, she is still a vessel built for war and survival. When h
 
 ## Audio Reference
 
-{{ audio(src="/bwt/cast/audio/den_ref.mp3", title="Crimson Den Reference") }}
+{{<audio src="/bwt/cast/audio/den_ref.mp3" title="Crimson Den Reference" />}}

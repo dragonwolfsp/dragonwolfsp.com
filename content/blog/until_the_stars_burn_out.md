@@ -17,4 +17,4 @@ It holds through all eternity, until the stars burn out.
 
 # Listen:
 
-{{ audio(src="./until-the-stars-burn-out.wav") }}
+{{<audio src="./until-the-stars-burn-out.wav" />}}

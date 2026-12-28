@@ -1,22 +1,25 @@
 <!DOCTYPE html>
+{% set current_lang = lang | default(value=config.default_language) %}
 <html lang="{% if page %}{{ page.lang }}{% else %}{{ config.default_language }}{% endif %}">
 {% block head %}
 <head>
 {% block title %}
-{% if page.title %}
-  {% set_global title = page.title %}
-{% elif section.title %}
-  {% set_global title = section.title %}
-{% elif term.name %}
-  {% set_global title = term.name %}
+{% if page is defined and page.title %}
+  {% set title = page.title %}
+{% elif section is defined and section.title %}
+  {% set title = section.title %}
+{% elif term is defined and term.name %}
+  {% set title = term.name %}
 {% elif config.title %}
-  {% set_global title = config.title %}
+  {% set title = config.title %}
 {% endif %}
 {% if title %}
 <title>{{ title }}</title>
 {% endif %}
 {% endblock title %}
 {% include "head.html" %}
+{% block rss %}{% endblock rss %}
+{% block extra_head %}{% endblock extra_head %}
 <a href = "https://dragonscave.space/@dragonwolfsp" style = "display: none;"></a>
 </head>
 {% endblock head %}
@@ -24,7 +27,7 @@
       <header>
           {% include "header.html" %}
       </header>
-      <main id = "main-content">
+      <main id="main-content" tabindex="-1">
           {% block content %}
           {% endblock content %}
       </main>

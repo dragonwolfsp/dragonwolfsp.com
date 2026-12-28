@@ -14,7 +14,7 @@
     {{ section.content | safe }}
   </div>
 
-  {% set entries = paginator.pages | default(value=section.pages) %}
+  {% set entries = paginator?.pages | default(value=section.pages) %}
   {% if entries | length > 0 %}
   <ul class="guide-list">
     {% for entry in entries %}
