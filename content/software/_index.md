@@ -8,7 +8,7 @@ Each endeavor is a testament to the balance we guard, blending the ferocity of t
 
 Explore the paths below and discover the heart of our craft.
 
-{% project(name="Git Syncer", url = "https://github.com/dragonwolfsp/git-cyncer", summary = "Keep a directory in sync with a git repo.") %}
+<project name="Git Syncer" url="https://github.com/dragonwolfsp/git-cyncer" summary="Keep a directory in sync with a git repo.">
 Git Cyncer is a simple bash script designed to help users keep a directory in sync with a Git repository. The usage is straightforward—just run the script with two parameters: the repository directory and the time interval in minutes.
 
 ### Example Usage:
@@ -20,21 +20,21 @@ Git Cyncer is a simple bash script designed to help users keep a directory in sy
 This command tells the script to update the git-cyncer directory every 2 minutes.
 
 Note: You must clone the repository you wish to sync before using the script.
-{% end %}
+</project>
 
-{% project(name="TT Server Manager", url = "https://github.com/dragonwolfsp/ttServerManager", summary = "A server management bot fore TeamTalk5.") %}
+<project name="TT Server Manager" url="https://github.com/dragonwolfsp/ttServerManager" summary="A server management bot fore TeamTalk5.">
 This bot helps you administer your TeamTalk server with ease. If you want to learn more, you can [view it on GitHub](https://github.com/dragonwolfsp/ttServerManager).
-{% end %}
+</project>
 
-{% project(name="Ntfy2Tts", url = "https://github.com/dragonwolfsp/ntfy2tts", summary = "Announce ntfy notifications over text to speach.") %}
+<project name="Ntfy2Tts" url="https://github.com/dragonwolfsp/ntfy2tts" summary="Announce ntfy notifications over text to speach.">
 This small Python script lets you receive notifications from the [ntfy](https://ntfy.sh) service and convert them to speech. It uses a simple JSON configuration file, where you can specify the server and topic for receiving notifications.
-{% end %}
+</project>
 
-{% project(name="Dot Files", url = "https://github.com/dragonwolfsp/dotfiles", summary = "Configure your system just like me.") %}
+<project name="Dot Files" url="https://github.com/dragonwolfsp/dotfiles" summary="Configure your system just like me.">
 These are our configuration files (often called dotfiles) for most of the programs we use. They are set up for deployment with [chezmoi](https://chezmoi.io/), allowing you to replicate our configuration with minimal effort.
-{% end %}
+</project>
 
 
-{% project(name="Dwcom", url = "https://github.com/dragonwolfsp/dwcom", summary = "A flexable event distribution plugin for TTCom.") %}
+<project name="Dwcom" url="https://github.com/dragonwolfsp/dwcom" summary="A flexable event distribution plugin for TTCom.">
 **dwcom** is a plugin for the [TeamTalk Commander](https://dlee.org/teamtalk/ttcom) that enables the distribution of events through sounds, speech, notifications, and logs.
-{% end %}
+</project>
