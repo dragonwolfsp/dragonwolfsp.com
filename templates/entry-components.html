@@ -1,0 +1,67 @@
+
+{% component entry.pronounce(name: string, file: string) -%}
+<button class="pronounce-btn" data-audio="{{ file | safe }}" aria-label="Hear pronunciation of {{ name }}">
+  {{ name }} 🔊
+</button>
+{%- endcomponent entry.pronounce %}
+
+{% component entry.image(image: string = "", title: string = "") %}
+{% if image %}
+<figure class="entry-image">
+  <img src="{{ get_url(path=image, trailing_slash=false) | safe }}" alt="Illustration of {{ title }}" loading="lazy">
+</figure>
+{% endif %}
+{% endcomponent entry.image %}
+
+{% component entry.heading(title: string, tagline: string = "") %}
+  <h1>{{ title }}</h1>
+  {% if tagline %}
+  <p class="entry-tagline">{{ tagline }}</p>
+  {% endif %}
+{% endcomponent entry.heading %}
+
+{% component entry.attributes(items: array = [], heading: string = "Shared traits") %}
+{% if items %}
+  <section class="entry-attributes">
+    <h2>{{ heading }}</h2>
+    <dl>
+      {% for attribute in items %}
+      <dt>{{ attribute.name }}</dt>
+      <dd>{{ attribute.value }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+{% endif %}
+{% endcomponent entry.attributes %}
+
+{% component entry.members(kind: string, slug: string, heading: string = "Members", empty_note: string = "No members recorded yet.") %}
+  <section class="entry-members">
+    <h2>{{ heading }}</h2>
+    {% set items = [] %}
+    {% set taxonomy = get_taxonomy(kind=kind, required=false) %}
+    {% if taxonomy %}
+      {% set matches = taxonomy.items | filter(attribute="slug", value=slug) %}
+      {% if matches | length > 0 %}
+        {% set items = matches | first | get(key="pages") %}
+      {% endif %}
+    {% endif %}
+    {{ <entry.list items={items} empty_note={empty_note} /> }}
+  </section>
+{% endcomponent entry.members %}
+
+{% component entry.list(items: array, empty_note: string = "") %}
+{% if items | length > 0 %}
+    <ul class="member-list">
+      {% for item in items %}
+      <li class="member-card">
+        <a class="member-name" href="{{ item.permalink | safe }}">{{ item.title | title }}</a>
+        {% if item.extra.tagline %}
+        <p class="member-tagline">{{ item.extra.tagline }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+{% else %}
+    <p class="empty-note">{{ empty_note }}</p>
+{% endif %}
+{% endcomponent entry.list %}
