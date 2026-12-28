@@ -82,8 +82,7 @@
 {% endblock feed %}
 {% endif %}
 {% block css %}
-    <link rel="stylesheet" type="text/css" href="https://speyll.github.io/suCSS/reset-min.css"/>
-    <link rel="stylesheet" type="text/css" href="https://speyll.github.io/suCSS/suCSS-min.css"/>
+    <link rel="stylesheet" type="text/css" href="{{ get_url(path='css/sucss.css', trailing_slash=false) | safe }}"/>
     <link rel="stylesheet" type="text/css" href="{{ get_url(path='css/style.css', trailing_slash=false) | safe }}"/>
     {% include "css.html" %}
 {% endblock css %}

@@ -25,19 +25,19 @@ render_emoji = true
 [extra]
 twitter_card = false
 header_nav = [
-    { url = "/", name_en = "home" },
-    { url = "/software", name_en = "software" },
-    { url = "/soundschemes", name_en = "sound schemes" },
-    { url = "/services", name_en = "services" },
-    { url = "/resume", name_en = "resume"},
-    { url = "/blog", name_en = "blog" },
-    { url = "/journal", name_en = "journal" },
-    { url = "/music", name_en = "music" },
-    { url = "/buttons", name_en = "buttons" },
-    { url = "/social", name_en = "social media" },
-    { url = "/about", name_en = "about" },
-    { url = "//status.dragonwolfsp.com", name_en = "status" },
-    { url = "/credits", name_en = "credits" }
+    { url = "/", name = "home" },
+    { url = "/software", name = "software" },
+    { url = "/soundschemes", name = "sound schemes" },
+    { url = "/services", name = "services" },
+    { url = "/resume", name = "resume"},
+    { url = "/blog", name = "blog" },
+    { url = "/journal", name = "journal" },
+    { url = "/music", name = "music" },
+    { url = "/buttons", name = "buttons" },
+    { url = "/social", name = "social media" },
+    { url = "/about", name = "about" },
+    { url = "//status.dragonwolfsp.com", name = "status" },
+    { url = "/credits", name = "credits" }
 ]
 footer_content_license = "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International"
 footer_content_license_link = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
