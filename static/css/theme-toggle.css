@@ -1,0 +1,13 @@
+#theme-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    cursor: pointer;
+}
+
+#theme-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+}

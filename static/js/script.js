@@ -1,52 +1,52 @@
-const toggleButton = document.getElementById('theme-toggle');
-const themeIcon = document.getElementById('theme-icon');
-const themeSound = document.getElementById('theme-sound');
+(function () {
+    "use strict";
 
-// Function to update the theme icon based on the current theme
-const updateThemeIcon = (isDarkMode) => {
-    const themeMode = isDarkMode ? 'darkMode' : 'lightMode';
-    const iconPath = themeIcon.querySelector('use').getAttribute('href').replace(/#.*$/, `#${themeMode}`);
-    themeIcon.querySelector('use').setAttribute('href', iconPath);
-};
+    const toggle = document.getElementById("theme-toggle");
+    if (!toggle) return;
 
-// Function to update the theme based on the current mode
-const updateTheme = (isDarkMode) => {
-    const theme = isDarkMode ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    updateThemeIcon(isDarkMode);
-    const labelText = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
-    //toggleButton.setAttribute('aria-label', labelText);
-    themeIcon.setAttribute('aria-label', labelText);
-};
+    const root = document.documentElement;
+    const icon = document.querySelector("#theme-icon use");
+    const sound = document.getElementById("theme-sound");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    let preference = storedTheme();
 
-// Function to toggle the theme
-const toggleTheme = () => {
-    const isDarkMode = toggleButton.checked;
-    updateTheme(isDarkMode);
-    themeSound.play();
-    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    function storedTheme() {
+        try {
+            const value = localStorage.getItem("theme");
+            return value === "dark" || value === "light" ? value : null;
+        } catch (error) {
+            return null;
+        }
+    }
 
-    // Add transition class to body for smooth transition
-    document.body.classList.add('theme-transition');
-    setTimeout(() => {
-        document.body.classList.remove('theme-transition');
-    }, 300);
-};
+    function applyTheme(theme) {
+        const dark = theme === "dark";
+        root.dataset.theme = theme;
+        toggle.checked = dark;
+        toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        if (icon) {
+            const path = icon.getAttribute("href").replace(/#.*$/, dark ? "#darkMode" : "#lightMode");
+            icon.setAttribute("href", path);
+        }
+    }
 
-// Event listener for theme toggle
-toggleButton.addEventListener('change', toggleTheme);
+    toggle.addEventListener("change", function () {
+        preference = toggle.checked ? "dark" : "light";
+        root.classList.add("theme-transition");
+        applyTheme(preference);
+        try {
+            localStorage.setItem("theme", preference);
+        } catch (error) {
+            /* Keep the visitor's choice for this page view. */
+        }
+        if (sound) sound.play().catch(function () {});
+        window.setTimeout(function () {
+            root.classList.remove("theme-transition");
+        }, 300);
+    });
 
-// Function to initialize the theme based on the stored preference
-const initializeTheme = () => {
-    const storedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const isDarkMode = storedTheme === 'dark' || (!storedTheme && prefersDark);
-    toggleButton.checked = isDarkMode;
-    updateTheme(isDarkMode);
-};
-
-// Initialize the theme
-initializeTheme();
-
-// Listen for changes in system preference
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', initializeTheme);
+    applyTheme(preference || (media.matches ? "dark" : "light"));
+    media.addEventListener("change", function (event) {
+        if (!preference) applyTheme(event.matches ? "dark" : "light");
+    });
+})();
