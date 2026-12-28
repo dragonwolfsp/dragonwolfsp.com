@@ -22,4 +22,4 @@ He tends to assume danger first and trust second, especially when the people he 
 
 ## Audio Reference
 
-{{ audio(src="/bwt/cast/audio/fin_ref.mp3", title="Fin Reference") }}
+<audio src="/bwt/cast/audio/fin_ref.mp3" title="Fin Reference" />

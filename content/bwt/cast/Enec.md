@@ -24,4 +24,4 @@ His emotional honesty should feel genuine and grounding rather than dramatic.
 
 ## Audio Reference
 
-{{ audio(src="/bwt/cast/audio/enec_ref.mp3", title="Enec Blackwood Reference") }}
+<audio src="/bwt/cast/audio/enec_ref.mp3" title="Enec Blackwood Reference" />

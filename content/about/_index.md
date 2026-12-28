@@ -4,7 +4,7 @@ title = "Who are the Animmyrath?"
 
 We are the **Animmyrath**, a plural system sharing one life and one direction, (Ethan Jones is used for legal and administrative identification.)
 
-{{ pronounce(name="Animmyrath", file="/names/Animmyrath.mp3") }}
+<pronounce name="Animmyrath" file="/names/Animmyrath.mp3" />
 
 We are not singular, and we are not fragmented. Each of us carries distinct instincts, strengths, and ways of engaging with the world. Some of us are known by names and titles such as the **Dragonwolf of the Shadow Pride**, **Hundra Wilblade**, **Silver Wolf of Coltonn**, **Guardian of Azcarr**, and **Shade of Valshearr**. These are not aesthetic labels, but expressions of internal beings who shape how we think, build, protect, and create.
 

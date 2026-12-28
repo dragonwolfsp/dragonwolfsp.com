@@ -24,4 +24,4 @@ There is a quiet weight behind him from being rejected early in life, but it man
 
 ## Audio Reference
 
-{{ audio(src="/bwt/cast/audio/jason_ref.mp3", title="Jason Reference") }}
+<audio src="/bwt/cast/audio/jason_ref.mp3" title="Jason Reference" />
